@@ -92,7 +92,8 @@ transport guard and browser CORS are independent controls.
 | `OPENTARGETS_LINK_OPENTARGETS__BACKOFF_BASE_S` | `2.0` | Backoff base (seconds). |
 | `OPENTARGETS_LINK_OPENTARGETS__MAX_RESPONSE_BYTES` | `16777216` | Hard cap on one upstream body (fail closed). |
 | `OPENTARGETS_LINK_OPENTARGETS__CACHE_TTL_S` | `900` | In-process response cache TTL. |
-| `OPENTARGETS_LINK_OPENTARGETS__CACHE_MAXSIZE` | `512` | In-process response cache entries. |
+| `OPENTARGETS_LINK_OPENTARGETS__CACHE_MAX_BYTES` | `16777216` | Cache budget in raw response bytes; oldest entries are evicted first. |
+| `OPENTARGETS_LINK_OPENTARGETS__CACHE_MAXSIZE` | `128` | In-process response cache entries. |
 
 **Why 0.3 s.** Open Targets publishes no request limit (none found 2026-11-20); 0.3 s spacing
 (~200/min) is a conservative choice for an academic service. The limiter is per process: run
